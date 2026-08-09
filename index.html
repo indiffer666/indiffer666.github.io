@@ -3,200 +3,162 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="一个匿名的个人视觉档案馆，收藏摄影与喜欢的虚构世界。" />
-    <title>回声星图 · 个人视觉档案</title>
+    <meta name="description" content="个人摄影与兴趣图像收藏。" />
+    <title>留存 · 个人图册</title>
+    <link rel="icon" href="assets/images/photography/lotus.webp" type="image/webp" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <canvas id="space-canvas" aria-hidden="true"></canvas>
-    <div class="noise" aria-hidden="true"></div>
-    <div class="cursor-glow" aria-hidden="true"></div>
-
     <header class="site-header">
-      <a class="brand" href="#top" aria-label="回到首页">
-        <span class="brand-mark"><i></i><i></i><i></i></span>
-        <span>回声星图</span>
+      <a class="site-mark" href="#top" aria-label="回到顶部">
+        <img src="assets/images/photography/lotus.webp" alt="" />
       </a>
-
-      <nav class="desktop-nav" aria-label="主导航">
-        <a class="active" href="#top">起始</a>
-        <a href="#photography">摄影</a>
-        <a href="#arknights">明日方舟</a>
-        <a href="#archive">归档</a>
+      <nav class="main-nav" aria-label="主导航">
+        <a class="active" href="#photography">摄影手记</a>
+        <a href="#characters">角色收藏</a>
       </nav>
-
-      <button class="menu-toggle" type="button" aria-label="打开菜单" aria-expanded="false">
-        <span></span><span></span>
-      </button>
+      <a class="about-link" href="#about">归档说明</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu">菜单</button>
     </header>
 
-    <div class="mobile-menu" aria-hidden="true">
-      <a href="#top">起始</a>
-      <a href="#photography">摄影</a>
-      <a href="#arknights">明日方舟</a>
-      <a href="#archive">归档</a>
-    </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="手机导航" aria-hidden="true">
+      <a href="#photography">摄影手记</a>
+      <a href="#characters">角色收藏</a>
+      <a href="#about">归档说明</a>
+    </nav>
 
-    <main>
-      <section class="hero section-shell" id="top">
-        <div class="hero-grid" aria-hidden="true"></div>
+    <main id="top">
+      <section class="hero">
         <div class="hero-copy">
-          <p class="eyebrow reveal"><span class="pulse-dot"></span>个人视觉档案 · 二十六则片段</p>
-          <h1 class="reveal"><span>为尚未命名的事物，</span><em>保留一处坐标。</em></h1>
-          <p class="hero-description reveal">
-            将镜头捕捉的现实，与屏幕中喜欢的世界并列收藏。它们来自不同轨道，却共同组成此刻的视觉坐标。
-          </p>
-          <div class="hero-actions reveal">
-            <a class="button button-primary" href="#photography">
-              <span>浏览影像</span>
-              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"></path></svg>
-            </a>
-            <span class="archive-id">档案持续更新中</span>
-          </div>
+          <h1>留存</h1>
+          <p>现实里的光，屏幕里的偏爱。</p>
+          <a class="text-action action-blue" href="#photography">浏览摄影手记</a>
         </div>
 
-        <div class="hero-orbital" aria-hidden="true">
-          <div class="orbit orbit-one"></div>
-          <div class="orbit orbit-two"></div>
-          <div class="orb orb-main"></div>
-          <div class="orb orb-small"></div>
-          <div class="orbital-label label-top">坐标<br>未知</div>
-          <div class="orbital-label label-bottom">信号<br>稳定</div>
-        </div>
+        <button class="hero-photo preview-item" type="button" data-index="8" aria-label="查看摄影作品 云的边界">
+          <img src="assets/images/photography/cloud-edge.webp" alt="蓝天中被夕阳照亮的云" />
+          <span>云的边界</span>
+        </button>
 
-        <a class="scroll-cue" href="#photography" aria-label="向下浏览摄影作品">
-          <span>向下探索</span><i></i>
-        </a>
+        <div class="hero-character">
+          <img src="assets/images/arknights/collection-08.webp" alt="明日方舟角色收藏" />
+          <a class="text-action action-green" href="#characters">进入角色收藏</a>
+        </div>
       </section>
 
-      <section class="gallery-section photography section-shell" id="photography">
-        <div class="section-heading">
+      <section class="album-strip photo-strip" aria-labelledby="photo-strip-title">
+        <div class="strip-heading">
           <div>
-            <p class="eyebrow">现实轨道 · 光线采样</p>
-            <h2>我的摄影</h2>
+            <h2 id="photo-strip-title">摄影手记</h2>
           </div>
-          <p class="section-number">十帧影像</p>
+          <a href="#photography">查看全部摄影</a>
         </div>
-
-        <div class="gallery-intro reveal">
-          <p>花、月、云与傍晚。没有完整叙事，只保留按下快门时曾经真实存在的光。</p>
-          <span>镜头记录 / 第一组</span>
+        <div class="strip-gallery photo-preview">
+          <button class="preview-item" type="button" data-index="0"><img src="assets/images/photography/purple-bloom.webp" alt="紫色花朵" loading="lazy" /></button>
+          <button class="preview-item" type="button" data-index="1"><img src="assets/images/photography/red-rose.webp" alt="暗色背景中的红玫瑰" loading="lazy" /></button>
+          <button class="preview-item" type="button" data-index="6"><img src="assets/images/photography/evening-clouds-01.webp" alt="暖色晚霞" loading="lazy" /></button>
+          <button class="preview-item" type="button" data-index="5"><img src="assets/images/photography/summer-fruit.webp" alt="枝头果实" loading="lazy" /></button>
+          <button class="preview-item" type="button" data-index="4"><img src="assets/images/photography/moon.webp" alt="蓝色天空中的月亮" loading="lazy" /></button>
+          <button class="preview-item" type="button" data-index="9"><img src="assets/images/photography/lotus.webp" alt="盛开的荷花" loading="lazy" /></button>
         </div>
+      </section>
 
+      <section class="album-strip character-strip" aria-labelledby="character-strip-title">
+        <div class="character-strip-copy">
+          <div class="strip-heading compact">
+            <div>
+              <h2 id="character-strip-title">角色收藏</h2>
+            </div>
+          </div>
+          <p>来自明日方舟的角色图像与趣味片段。</p>
+          <a class="text-action action-green" href="#characters">进入收藏</a>
+        </div>
+        <div class="strip-gallery character-preview">
+          <button class="character-preview-item" type="button" data-index="6"><img src="assets/images/arknights/collection-07.webp" alt="角色收藏七" loading="lazy" /></button>
+          <button class="character-preview-item wide" type="button" data-index="4"><img src="assets/images/arknights/collection-05.webp" alt="角色收藏五" loading="lazy" /></button>
+          <button class="character-preview-item" type="button" data-index="14"><img src="assets/images/arknights/collection-15.webp" alt="角色收藏十五" loading="lazy" /></button>
+          <button class="character-preview-item" type="button" data-index="2"><img src="assets/images/arknights/collection-03.webp" alt="角色收藏三" loading="lazy" /></button>
+          <button class="character-preview-item" type="button" data-index="13"><img src="assets/images/arknights/collection-14.webp" alt="角色收藏十四" loading="lazy" /></button>
+          <button class="character-preview-item" type="button" data-index="12"><img src="assets/images/arknights/collection-13.webp" alt="角色收藏十三" loading="lazy" /></button>
+        </div>
+      </section>
+
+      <section class="full-gallery photography-section" id="photography">
+        <div class="gallery-heading">
+          <div>
+            <p>第一册</p>
+            <h2>摄影手记</h2>
+          </div>
+          <span>十帧影像</span>
+        </div>
         <div class="photo-grid">
-          <button class="gallery-item photo-item photo-featured reveal-card" type="button" data-src="assets/images/photography/purple-bloom.webp" data-title="紫色回声" data-meta="个人摄影 · 花与远景">
-            <img src="assets/images/photography/purple-bloom.webp" alt="虚化背景前的紫色花朵" loading="lazy" decoding="async" />
-            <span class="image-index">零一</span><span class="image-caption">紫色回声</span>
-          </button>
-          <button class="gallery-item photo-item photo-portrait reveal-card" type="button" data-src="assets/images/photography/red-rose.webp" data-title="暗室玫瑰" data-meta="个人摄影 · 花">
-            <img src="assets/images/photography/red-rose.webp" alt="暗色背景中的红玫瑰" loading="lazy" decoding="async" />
-            <span class="image-index">零二</span><span class="image-caption">暗室玫瑰</span>
-          </button>
-          <button class="gallery-item photo-item photo-portrait reveal-card" type="button" data-src="assets/images/photography/rose-in-light.webp" data-title="向光而生" data-meta="个人摄影 · 花与光斑">
-            <img src="assets/images/photography/rose-in-light.webp" alt="光斑背景前的红色花朵" loading="lazy" decoding="async" />
-            <span class="image-index">零三</span><span class="image-caption">向光而生</span>
-          </button>
-          <button class="gallery-item photo-item photo-portrait reveal-card" type="button" data-src="assets/images/photography/sunset-branches.webp" data-title="余晖穿林" data-meta="个人摄影 · 傍晚">
-            <img src="assets/images/photography/sunset-branches.webp" alt="树枝间穿过的橙色夕阳" loading="lazy" decoding="async" />
-            <span class="image-index">零四</span><span class="image-caption">余晖穿林</span>
-          </button>
-          <button class="gallery-item photo-item photo-landscape reveal-card" type="button" data-src="assets/images/photography/moon.webp" data-title="月面信号" data-meta="个人摄影 · 月">
-            <img src="assets/images/photography/moon.webp" alt="深蓝天空中的月亮" loading="lazy" decoding="async" />
-            <span class="image-index">零五</span><span class="image-caption">月面信号</span>
-          </button>
-          <button class="gallery-item photo-item photo-landscape reveal-card" type="button" data-src="assets/images/photography/summer-fruit.webp" data-title="盛夏果实" data-meta="个人摄影 · 植物">
-            <img src="assets/images/photography/summer-fruit.webp" alt="枝头暖色果实" loading="lazy" decoding="async" />
-            <span class="image-index">零六</span><span class="image-caption">盛夏果实</span>
-          </button>
-          <button class="gallery-item photo-item photo-half reveal-card" type="button" data-src="assets/images/photography/evening-clouds-01.webp" data-title="晚霞之一" data-meta="个人摄影 · 云层">
-            <img src="assets/images/photography/evening-clouds-01.webp" alt="暖色晚霞云层" loading="lazy" decoding="async" />
-            <span class="image-index">零七</span><span class="image-caption">晚霞之一</span>
-          </button>
-          <button class="gallery-item photo-item photo-half reveal-card" type="button" data-src="assets/images/photography/evening-clouds-02.webp" data-title="晚霞之二" data-meta="个人摄影 · 云层">
-            <img src="assets/images/photography/evening-clouds-02.webp" alt="微暗的暖色云层" loading="lazy" decoding="async" />
-            <span class="image-index">零八</span><span class="image-caption">晚霞之二</span>
-          </button>
-          <button class="gallery-item photo-item photo-featured reveal-card" type="button" data-src="assets/images/photography/cloud-edge.webp" data-title="云的边界" data-meta="个人摄影 · 天空">
-            <img src="assets/images/photography/cloud-edge.webp" alt="蓝色天空中被夕阳照亮的云" loading="lazy" decoding="async" />
-            <span class="image-index">零九</span><span class="image-caption">云的边界</span>
-          </button>
-          <button class="gallery-item photo-item photo-last reveal-card" type="button" data-src="assets/images/photography/lotus.webp" data-title="一池新荷" data-meta="个人摄影 · 荷花">
-            <img src="assets/images/photography/lotus.webp" alt="深色背景前盛开的荷花" loading="lazy" decoding="async" />
-            <span class="image-index">一零</span><span class="image-caption">一池新荷</span>
-          </button>
+          <button class="gallery-item photo-item featured" type="button" data-kind="photo" data-title="紫色回声" data-meta="个人摄影 · 花与远景"><img src="assets/images/photography/purple-bloom.webp" alt="虚化背景前的紫色花朵" loading="lazy" /><span>紫色回声</span></button>
+          <button class="gallery-item photo-item portrait" type="button" data-kind="photo" data-title="暗室玫瑰" data-meta="个人摄影 · 花"><img src="assets/images/photography/red-rose.webp" alt="暗色背景中的红玫瑰" loading="lazy" /><span>暗室玫瑰</span></button>
+          <button class="gallery-item photo-item portrait" type="button" data-kind="photo" data-title="向光而生" data-meta="个人摄影 · 花与光斑"><img src="assets/images/photography/rose-in-light.webp" alt="光斑背景前的红色花朵" loading="lazy" /><span>向光而生</span></button>
+          <button class="gallery-item photo-item portrait" type="button" data-kind="photo" data-title="余晖穿林" data-meta="个人摄影 · 傍晚"><img src="assets/images/photography/sunset-branches.webp" alt="树枝间穿过的夕阳" loading="lazy" /><span>余晖穿林</span></button>
+          <button class="gallery-item photo-item" type="button" data-kind="photo" data-title="月面" data-meta="个人摄影 · 月"><img src="assets/images/photography/moon.webp" alt="深蓝天空中的月亮" loading="lazy" /><span>月面</span></button>
+          <button class="gallery-item photo-item" type="button" data-kind="photo" data-title="盛夏果实" data-meta="个人摄影 · 植物"><img src="assets/images/photography/summer-fruit.webp" alt="枝头暖色果实" loading="lazy" /><span>盛夏果实</span></button>
+          <button class="gallery-item photo-item wide" type="button" data-kind="photo" data-title="晚霞之一" data-meta="个人摄影 · 云层"><img src="assets/images/photography/evening-clouds-01.webp" alt="暖色晚霞云层" loading="lazy" /><span>晚霞之一</span></button>
+          <button class="gallery-item photo-item wide" type="button" data-kind="photo" data-title="晚霞之二" data-meta="个人摄影 · 云层"><img src="assets/images/photography/evening-clouds-02.webp" alt="微暗的暖色云层" loading="lazy" /><span>晚霞之二</span></button>
+          <button class="gallery-item photo-item featured" type="button" data-kind="photo" data-title="云的边界" data-meta="个人摄影 · 天空"><img src="assets/images/photography/cloud-edge.webp" alt="蓝色天空中被夕阳照亮的云" loading="lazy" /><span>云的边界</span></button>
+          <button class="gallery-item photo-item" type="button" data-kind="photo" data-title="一池新荷" data-meta="个人摄影 · 荷花"><img src="assets/images/photography/lotus.webp" alt="深色背景前盛开的荷花" loading="lazy" /><span>一池新荷</span></button>
         </div>
       </section>
 
-      <section class="gallery-section arknights section-shell" id="arknights">
-        <div class="section-heading">
+      <section class="full-gallery character-section" id="characters">
+        <div class="gallery-heading">
           <div>
-            <p class="eyebrow">虚构轨道 · 兴趣收藏</p>
-            <h2>明日方舟视觉收藏</h2>
+            <p>第二册</p>
+            <h2>角色收藏</h2>
           </div>
-          <p class="section-number">十六则收藏</p>
+          <span>十六则收藏</span>
         </div>
-
-        <div class="gallery-intro collection-intro reveal">
-          <p>喜欢的角色、表情和插画被整理为一面私人收藏墙。这里记录的是偏爱，不冒充创作归属。</p>
-          <span>兴趣收藏 / 第一辑</span>
+        <div class="character-grid">
+          <button class="gallery-item character-item" type="button" data-kind="character" data-title="收藏片段一" data-meta="明日方舟 · 兴趣收藏"><img src="assets/images/arknights/collection-01.webp" alt="明日方舟趣味插画收藏一" loading="lazy" /><span>一</span></button>
+          <button class="gallery-item character-item" type="button" data-kind="character" data-title="收藏片段二" data-meta="明日方舟 · 兴趣收藏"><img src="assets/images/arknights/collection-02.webp" alt="明日方舟趣味插画收藏二" loading="lazy" /><span>二</span></button>
+          <button class="gallery-item character-item" type="button" data-kind="character" data-title="收藏片段三" data-meta="明日方舟 · 兴趣收藏"><img src="assets/images/arknights/collection-03.webp" alt="明日方舟趣味插画收藏三" loading="lazy" /><span>三</span></button>
+          <button class="gallery-item character-item tall" type="button" data-kind="character" data-title="收藏片段四" data-meta="明日方舟 · 黑白插画"><img src="assets/images/arknights/collection-04.webp" alt="明日方舟黑白氛围插画" loading="lazy" /><span>四</span></button>
+          <button class="gallery-item character-item wide" type="button" data-kind="character" data-title="收藏片段五" data-meta="明日方舟 · 角色插画"><img src="assets/images/arknights/collection-05.webp" alt="明日方舟角色插画收藏" loading="lazy" /><span>五</span></button>
+          <button class="gallery-item character-item" type="button" data-kind="character" data-title="收藏片段六" data-meta="明日方舟 · 趣味物件"><img src="assets/images/arknights/collection-06.webp" alt="明日方舟角色玩偶收藏" loading="lazy" /><span>六</span></button>
+          <button class="gallery-item character-item" type="button" data-kind="character" data-title="收藏片段七" data-meta="明日方舟 · 角色收藏"><img src="assets/images/arknights/collection-07.webp" alt="明日方舟角色立绘收藏一" loading="lazy" /><span>七</span></button>
+          <button class="gallery-item character-item" type="button" data-kind="character" data-title="收藏片段八" data-meta="明日方舟 · 角色收藏"><img src="assets/images/arknights/collection-08.webp" alt="明日方舟角色立绘收藏二" loading="lazy" /><span>八</span></button>
+          <button class="gallery-item character-item" type="button" data-kind="character" data-title="收藏片段九" data-meta="明日方舟 · 角色表情"><img src="assets/images/arknights/collection-09.webp" alt="明日方舟角色表情收藏一" loading="lazy" /><span>九</span></button>
+          <button class="gallery-item character-item" type="button" data-kind="character" data-title="收藏片段十" data-meta="明日方舟 · 角色表情"><img src="assets/images/arknights/collection-10.webp" alt="明日方舟角色表情收藏二" loading="lazy" /><span>十</span></button>
+          <button class="gallery-item character-item tall" type="button" data-kind="character" data-title="收藏片段十一" data-meta="明日方舟 · 角色收藏"><img src="assets/images/arknights/collection-11.webp" alt="明日方舟角色头像收藏" loading="lazy" /><span>十一</span></button>
+          <button class="gallery-item character-item tall" type="button" data-kind="character" data-title="收藏片段十二" data-meta="明日方舟 · 角色插画"><img src="assets/images/arknights/collection-12.webp" alt="明日方舟角色长幅插画一" loading="lazy" /><span>十二</span></button>
+          <button class="gallery-item character-item tall" type="button" data-kind="character" data-title="收藏片段十三" data-meta="明日方舟 · 角色插画"><img src="assets/images/arknights/collection-13.webp" alt="明日方舟角色长幅插画二" loading="lazy" /><span>十三</span></button>
+          <button class="gallery-item character-item tall" type="button" data-kind="character" data-title="收藏片段十四" data-meta="明日方舟 · 角色插画"><img src="assets/images/arknights/collection-14.webp" alt="明日方舟角色长幅插画三" loading="lazy" /><span>十四</span></button>
+          <button class="gallery-item character-item" type="button" data-kind="character" data-title="收藏片段十五" data-meta="明日方舟 · 趣味收藏"><img src="assets/images/arknights/collection-15.webp" alt="明日方舟趣味表情收藏" loading="lazy" /><span>十五</span></button>
+          <button class="gallery-item character-item tall" type="button" data-kind="character" data-title="收藏片段十六" data-meta="明日方舟 · 角色收藏"><img src="assets/images/arknights/collection-16.webp" alt="明日方舟角色立绘收藏三" loading="lazy" /><span>十六</span></button>
         </div>
-
-        <div class="collection-grid">
-          <button class="gallery-item collection-item reveal-card" type="button" data-src="assets/images/arknights/collection-01.webp" data-title="收藏片段一" data-meta="明日方舟 · 兴趣收藏"><img src="assets/images/arknights/collection-01.webp" alt="明日方舟角色趣味插画收藏一" loading="lazy" decoding="async" /><span>零一</span></button>
-          <button class="gallery-item collection-item reveal-card" type="button" data-src="assets/images/arknights/collection-02.webp" data-title="收藏片段二" data-meta="明日方舟 · 兴趣收藏"><img src="assets/images/arknights/collection-02.webp" alt="明日方舟角色趣味插画收藏二" loading="lazy" decoding="async" /><span>零二</span></button>
-          <button class="gallery-item collection-item reveal-card" type="button" data-src="assets/images/arknights/collection-03.webp" data-title="收藏片段三" data-meta="明日方舟 · 兴趣收藏"><img src="assets/images/arknights/collection-03.webp" alt="明日方舟角色趣味插画收藏三" loading="lazy" decoding="async" /><span>零三</span></button>
-          <button class="gallery-item collection-item reveal-card" type="button" data-src="assets/images/arknights/collection-04.webp" data-title="收藏片段四" data-meta="明日方舟 · 黑白插画"><img src="assets/images/arknights/collection-04.webp" alt="明日方舟黑白氛围插画" loading="lazy" decoding="async" /><span>零四</span></button>
-          <button class="gallery-item collection-item reveal-card" type="button" data-src="assets/images/arknights/collection-05.webp" data-title="收藏片段五" data-meta="明日方舟 · 角色插画"><img src="assets/images/arknights/collection-05.webp" alt="明日方舟角色插画收藏" loading="lazy" decoding="async" /><span>零五</span></button>
-          <button class="gallery-item collection-item reveal-card" type="button" data-src="assets/images/arknights/collection-06.webp" data-title="收藏片段六" data-meta="明日方舟 · 趣味物件"><img src="assets/images/arknights/collection-06.webp" alt="明日方舟角色玩偶收藏" loading="lazy" decoding="async" /><span>零六</span></button>
-          <button class="gallery-item collection-item reveal-card" type="button" data-src="assets/images/arknights/collection-07.webp" data-title="收藏片段七" data-meta="明日方舟 · 角色收藏"><img src="assets/images/arknights/collection-07.webp" alt="明日方舟角色立绘收藏一" loading="lazy" decoding="async" /><span>零七</span></button>
-          <button class="gallery-item collection-item reveal-card" type="button" data-src="assets/images/arknights/collection-08.webp" data-title="收藏片段八" data-meta="明日方舟 · 角色收藏"><img src="assets/images/arknights/collection-08.webp" alt="明日方舟角色立绘收藏二" loading="lazy" decoding="async" /><span>零八</span></button>
-          <button class="gallery-item collection-item reveal-card" type="button" data-src="assets/images/arknights/collection-09.webp" data-title="收藏片段九" data-meta="明日方舟 · 角色表情"><img src="assets/images/arknights/collection-09.webp" alt="明日方舟角色表情收藏一" loading="lazy" decoding="async" /><span>零九</span></button>
-          <button class="gallery-item collection-item reveal-card" type="button" data-src="assets/images/arknights/collection-10.webp" data-title="收藏片段十" data-meta="明日方舟 · 角色表情"><img src="assets/images/arknights/collection-10.webp" alt="明日方舟角色表情收藏二" loading="lazy" decoding="async" /><span>一零</span></button>
-          <button class="gallery-item collection-item reveal-card" type="button" data-src="assets/images/arknights/collection-11.webp" data-title="收藏片段十一" data-meta="明日方舟 · 角色收藏"><img src="assets/images/arknights/collection-11.webp" alt="明日方舟角色头像收藏" loading="lazy" decoding="async" /><span>十一</span></button>
-          <button class="gallery-item collection-item reveal-card" type="button" data-src="assets/images/arknights/collection-12.webp" data-title="收藏片段十二" data-meta="明日方舟 · 角色插画"><img src="assets/images/arknights/collection-12.webp" alt="明日方舟角色长幅插画一" loading="lazy" decoding="async" /><span>十二</span></button>
-          <button class="gallery-item collection-item reveal-card" type="button" data-src="assets/images/arknights/collection-13.webp" data-title="收藏片段十三" data-meta="明日方舟 · 角色插画"><img src="assets/images/arknights/collection-13.webp" alt="明日方舟角色长幅插画二" loading="lazy" decoding="async" /><span>十三</span></button>
-          <button class="gallery-item collection-item reveal-card" type="button" data-src="assets/images/arknights/collection-14.webp" data-title="收藏片段十四" data-meta="明日方舟 · 角色插画"><img src="assets/images/arknights/collection-14.webp" alt="明日方舟角色长幅插画三" loading="lazy" decoding="async" /><span>十四</span></button>
-          <button class="gallery-item collection-item reveal-card" type="button" data-src="assets/images/arknights/collection-15.webp" data-title="收藏片段十五" data-meta="明日方舟 · 趣味收藏"><img src="assets/images/arknights/collection-15.webp" alt="明日方舟趣味表情收藏" loading="lazy" decoding="async" /><span>十五</span></button>
-          <button class="gallery-item collection-item reveal-card" type="button" data-src="assets/images/arknights/collection-16.webp" data-title="收藏片段十六" data-meta="明日方舟 · 角色收藏"><img src="assets/images/arknights/collection-16.webp" alt="明日方舟角色立绘收藏三" loading="lazy" decoding="async" /><span>十六</span></button>
-        </div>
-
-        <p class="collection-note reveal">游戏图像仅作为个人兴趣收藏展示，相关版权归原作者及权利方所有。</p>
+        <p class="copyright-note">游戏图像仅作为个人兴趣收藏展示，相关版权归原作者及权利方所有。</p>
       </section>
 
-      <section class="archive section-shell" id="archive">
-        <div class="archive-orbit" aria-hidden="true"></div>
-        <div class="archive-copy">
-          <p class="eyebrow">开放结尾 · 影像碎片</p>
-          <h2>光仍在抵达，档案仍在生长。</h2>
-          <p>此处会继续收纳新的摄影、喜欢的图像与尚未归类的瞬间。<br />它们不急着成为作品，只需要先被好好保存。</p>
-          <a class="text-link" href="#top">返回起始 <span>↗</span></a>
-        </div>
-        <div class="archive-index">
-          <span>档案状态</span>
-          <strong>持续收集中</strong>
-          <i></i>
-          <small>最近同步 · 此刻</small>
-        </div>
+      <section class="about-section" id="about">
+        <h2>归档说明</h2>
+        <p>这里保存个人摄影和喜欢的图像。没有公开身份，也不用于对外联系。</p>
+        <a href="#top">回到顶部</a>
       </section>
     </main>
 
     <footer class="site-footer">
-      <span>© 回声星图</span>
-      <span>为一段安静轨道而作</span>
-      <span>二〇二六</span>
+      <span>留存</span>
+      <span>个人图册 · 二〇二六</span>
     </footer>
 
-    <dialog class="gallery-dialog" aria-labelledby="gallery-dialog-title">
-      <button class="dialog-close" type="button" aria-label="关闭大图">×</button>
-      <button class="gallery-step gallery-prev" type="button" aria-label="上一张">←</button>
+    <dialog class="lightbox" aria-labelledby="lightbox-title">
+      <button class="lightbox-close" type="button">关闭</button>
       <figure>
-        <img id="gallery-dialog-image" src="" alt="" />
+        <img id="lightbox-image" src="" alt="" />
         <figcaption>
-          <p id="gallery-dialog-meta" class="eyebrow"></p>
-          <h2 id="gallery-dialog-title"></h2>
+          <p id="lightbox-meta"></p>
+          <h2 id="lightbox-title"></h2>
         </figcaption>
       </figure>
-      <button class="gallery-step gallery-next" type="button" aria-label="下一张">→</button>
+      <div class="lightbox-controls">
+        <button class="lightbox-prev" type="button">上一张</button>
+        <button class="lightbox-next" type="button">下一张</button>
+      </div>
     </dialog>
 
     <script src="script.js"></script>
