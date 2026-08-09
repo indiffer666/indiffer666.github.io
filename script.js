@@ -3,14 +3,7 @@ const cursorGlow = document.querySelector(".cursor-glow");
 const menuToggle = document.querySelector(".menu-toggle");
 const mobileMenu = document.querySelector(".mobile-menu");
 const mobileLinks = document.querySelectorAll(".mobile-menu a");
-const filters = document.querySelectorAll(".filter");
-const workCards = document.querySelectorAll(".work-card");
-const dialog = document.querySelector(".project-dialog");
-const dialogClose = document.querySelector(".dialog-close");
-const dialogTitle = document.querySelector("#dialog-title");
-const dialogType = document.querySelector("#dialog-type");
-const dialogText = document.querySelector("#dialog-text");
-const dialogId = document.querySelector("#dialog-id");
+const navLinks = document.querySelectorAll(".desktop-nav a");
 
 document.documentElement.classList.add("motion-ready");
 document.querySelectorAll(".hero .reveal").forEach((element) => element.classList.add("visible"));
@@ -46,33 +39,61 @@ menuToggle.addEventListener("click", () => {
 
 mobileLinks.forEach((link) => link.addEventListener("click", closeMenu));
 
-filters.forEach((filter) => {
-  filter.addEventListener("click", () => {
-    const requested = filter.dataset.filter;
-    filters.forEach((item) => item.classList.toggle("active", item === filter));
-    workCards.forEach((card) => {
-      const show = requested === "all" || card.dataset.category === requested;
-      card.classList.toggle("hidden", !show);
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    navLinks.forEach((link) => {
+      link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`);
     });
   });
+}, { rootMargin: "-38% 0px -55%", threshold: 0 });
+
+document.querySelectorAll("main > section[id]").forEach((section) => sectionObserver.observe(section));
+
+const galleryItems = Array.from(document.querySelectorAll(".gallery-item"));
+const galleryDialog = document.querySelector(".gallery-dialog");
+const dialogClose = galleryDialog.querySelector(".dialog-close");
+const dialogImage = document.querySelector("#gallery-dialog-image");
+const dialogTitle = document.querySelector("#gallery-dialog-title");
+const dialogMeta = document.querySelector("#gallery-dialog-meta");
+const previousButton = galleryDialog.querySelector(".gallery-prev");
+const nextButton = galleryDialog.querySelector(".gallery-next");
+let currentItem = 0;
+
+function renderGalleryItem(index) {
+  currentItem = (index + galleryItems.length) % galleryItems.length;
+  const item = galleryItems[currentItem];
+  dialogImage.src = item.dataset.src;
+  dialogImage.alt = item.querySelector("img").alt;
+  dialogTitle.textContent = item.dataset.title;
+  dialogMeta.textContent = item.dataset.meta;
+}
+
+function openGallery(index) {
+  renderGalleryItem(index);
+  galleryDialog.showModal();
+}
+
+galleryItems.forEach((item, index) => {
+  item.addEventListener("click", () => openGallery(index));
 });
 
-document.querySelectorAll(".card-open").forEach((button) => {
-  button.addEventListener("click", () => {
-    const card = button.closest(".work-card");
-    dialogId.textContent = card.dataset.id;
-    dialogType.textContent = card.dataset.type;
-    dialogTitle.textContent = card.dataset.title;
-    dialogText.textContent = card.dataset.text;
-    dialog.showModal();
-  });
+dialogClose.addEventListener("click", () => galleryDialog.close());
+previousButton.addEventListener("click", () => renderGalleryItem(currentItem - 1));
+nextButton.addEventListener("click", () => renderGalleryItem(currentItem + 1));
+
+galleryDialog.addEventListener("click", (event) => {
+  if (event.target === galleryDialog) galleryDialog.close();
 });
 
-dialogClose.addEventListener("click", () => dialog.close());
-dialog.addEventListener("click", (event) => {
-  const box = dialog.getBoundingClientRect();
-  const outside = event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom;
-  if (outside) dialog.close();
+galleryDialog.addEventListener("close", () => {
+  dialogImage.src = "";
+});
+
+document.addEventListener("keydown", (event) => {
+  if (!galleryDialog.open) return;
+  if (event.key === "ArrowLeft") renderGalleryItem(currentItem - 1);
+  if (event.key === "ArrowRight") renderGalleryItem(currentItem + 1);
 });
 
 const visibilityObserver = new IntersectionObserver((entries) => {
@@ -82,7 +103,7 @@ const visibilityObserver = new IntersectionObserver((entries) => {
       visibilityObserver.unobserve(entry.target);
     }
   });
-}, { threshold: 0.13 });
+}, { threshold: 0.1 });
 
 document.querySelectorAll(".reveal, .reveal-card").forEach((element) => visibilityObserver.observe(element));
 
@@ -122,7 +143,7 @@ function drawStars(time) {
   stars.forEach((star) => {
     const flicker = Math.sin(time * star.speed + star.phase) * 0.22;
     context.beginPath();
-    context.fillStyle = "rgba(203, 213, 255, " + Math.max(.06, star.alpha + flicker) + ")";
+    context.fillStyle = "rgba(203, 213, 255, " + Math.max(0.06, star.alpha + flicker) + ")";
     context.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
     context.fill();
   });
